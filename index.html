@@ -394,7 +394,7 @@ textarea::placeholder{color:var(--text3)}
         </div>
         <div class="asr-actions">
           <button class="asr-btn" onclick="clearAsrText()">🗑 清空</button>
-          <button class="asr-btn primary" id="asrBtn" onclick="analyzeAsrText()">🚀 检测当前文本</button>
+          <button class="asr-btn primary" id="asrBtn" onclick="analyzeAsrText()"><span id="asrBtnTxt">🚀 检测当前文本</span></button>
         </div>
       </div>
     </div>
@@ -672,9 +672,12 @@ function renderResults(r, d1) {
 // ── Button states ──────────────────────────────────────────
 function setBtnState(loading) {
   const rb=document.getElementById('runBtn'), rs=document.getElementById('runSpin'), rt=document.getElementById('runBtnTxt');
-  if(rb){rb.disabled=loading; rs.style.display=loading?'block':'none'; rt.textContent=loading?'检测中…':'🚀 开始检测'}
-  const ab=document.getElementById('asrBtn');
-  if(ab){ab.disabled=loading; ab.querySelector('span').textContent=loading?'检测中…':'🚀 检测当前文本'}
+  if(rb) rb.disabled=loading;
+  if(rs) rs.style.display=loading?'block':'none';
+  if(rt) rt.textContent=loading?'检测中…':'🚀 开始检测';
+  const ab=document.getElementById('asrBtn'), at=document.getElementById('asrBtnTxt');
+  if(ab) ab.disabled=loading;
+  if(at) at.textContent=loading?'检测中…':'🚀 检测当前文本';
 }
 
 async function runTextAnalysis() {
